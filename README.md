@@ -1,10 +1,16 @@
-# Galaxy S10 → 24/7 Linux home server
+# Old phone, new Linux home server: postmarketOS on a Galaxy S10
 
-An old Samsung Galaxy S10 (Exynos 9820, 8 GB RAM) running real Linux instead of Android, as a silent, always-on home server that draws roughly 2 W (estimate). No screen, no Android: the phone boots [Nura](https://nura.eco) (the renamed postmarketOS, with Alpine Linux underneath) on a patched downstream 4.14 kernel, and everything is reached over SSH and the network.
+An old Samsung Galaxy S10 (SM-G973F, Exynos 9820, 8 GB RAM) running real Linux instead of Android, as a silent home server that is always on. It draws roughly 2 W (an estimate, not measured). It boots [Nura](https://nura.eco) (the renamed postmarketOS, with Alpine Linux underneath) on a patched 4.14 kernel. The screen stays black, and everything is reached over SSH and the network.
 
-This repo has everything that was needed to get there: the kernel and device-package patches that made an abandoned port boot again, a second kernel round that fixed what a server needs, the configs and scripts running on the phone, a rule-based way to let AI coding agents use root safely, and notes on every problem hit along the way.
+This is not Termux and not a chroot inside Android. Android is gone.
+
+This repo has everything it took: the patches that made an abandoned port boot again, a second kernel round that fixed what a server needs, the configs and scripts running on the phone, a rule-based way to let AI coding agents use root, and notes on every problem hit along the way.
 
 > **Status (11 Nov 2026):** set up on 7–8 Nov 2026 and running since. Tested so far: recovery from reboots (watchdog-triggered and manual), a simulated 5 GHz Wi-Fi failure (automatic fallback to 2.4 GHz), a kernel swap flashed from the running system, and several quiet nights at ~33 °C. Longer-term reliability is still being measured.
+
+## Is this for you?
+
+You need a **Galaxy S10 (SM-G973F, Exynos)**, a **Windows PC** (the flashing guide uses Odin; on Linux you'd use Heimdall, not covered here) with WSL for building, and comfort with a terminal. Flashing wipes the phone, trips Knox permanently, and may cost you a few evenings in recovery mode. The device port is archived upstream, so a future pmaports change may break it; the patches here are tested against pmaports as of November 2026 and kernel 4.14.316.
 
 ## What it does
 
@@ -60,10 +66,6 @@ docs/               build + flash, kernel v2, setup, services, agents, problems 
 5. [docs/agents.md](docs/agents.md): running AI coding agents on it: root through a gatekeeper, a shared notes file, what went wrong first
 6. [docs/problems-and-fixes.md](docs/problems-and-fixes.md): bootloops, a firewall lockout, a 3-minute boot, "connected but unreachable" Wi-Fi, Spotify blocking librespot, and more
 7. [docs/hardware-and-results.md](docs/hardware-and-results.md): what works, thermals, storage and network speed
-
-## Is this for you?
-
-You need a **Galaxy S10 (SM-G973F, Exynos)**, a **Windows PC** (the flashing guide uses Odin; on Linux you'd use Heimdall, not covered here) with WSL for building, and comfort with a terminal. Flashing wipes the phone, trips Knox permanently, and may cost you a few evenings in recovery mode. The device port is archived upstream, so a future pmaports change may break it; the patches here are tested against pmaports as of November 2026 and kernel 4.14.316.
 
 ## Glossary
 
